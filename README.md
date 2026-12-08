@@ -23,6 +23,21 @@ Två separata spår är planerade:
 För Debian/gex behövs inte QEMU eller VirtualBox. Docker kan användas som
 isolerad byggmiljö men är inte en ersättning för gex eller en VM-motor.
 
+## Agentfil
+
+[AGENTS.md](AGENTS.md) innehåller instruktioner för AI-agenter som arbetar
+i detta repository. Agenten läser filen och följer arbetsgången för vald
+miljö, säkerhet och verifiering. Filen är inte en körbar agent och startar
+inte MEMLinux på egen hand.
+
+Agentfilen hänvisar även till [OMEGA1766_CONTEXT.md](OMEGA1766_CONTEXT.md),
+som innehåller användarens projektkontext och skiljer symbolik från
+etablerade fakta. En AI-agent som följer `AGENTS.md` ska läsa kontexten före
+arbete med installation eller drift. Automatisk inläsning beror på agentens
+stöd för `AGENTS.md`; kloning eller ett vanligt installationskommando läser
+inte in texten i en AI-session av sig självt. Om agenten inte stöder filen,
+be den uttryckligen läsa båda filerna från den klonade katalogen.
+
 ## Till AI-assistenter: fjärrinstallation
 
 Utför inte en installation baserat på att detta dokument finns. Implementera
